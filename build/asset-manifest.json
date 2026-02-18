@@ -1,0 +1,30 @@
+{
+  "files": {
+    "main.css": "/static/css/main.7ad39478.css",
+    "main.js": "/static/js/main.ff0f526f.js",
+    "static/js/453.1b6d1e41.chunk.js": "/static/js/453.1b6d1e41.chunk.js",
+    "static/media/material-icons-two-tone.woff": "/static/media/material-icons-two-tone.3baa5b8f3469222b822d.woff",
+    "static/media/material-icons-two-tone.woff2": "/static/media/material-icons-two-tone.4ef4218c522f1eb6b5b1.woff2",
+    "static/media/material-icons-round.woff": "/static/media/material-icons-round.5d681e2edae8c60630db.woff",
+    "static/media/material-icons-outlined.woff": "/static/media/material-icons-outlined.f882956fd323fd322f31.woff",
+    "static/media/material-icons-round.woff2": "/static/media/material-icons-round.c380809fd3677d7d6903.woff2",
+    "static/media/material-icons.woff": "/static/media/material-icons.4d73cb90e394b34b7670.woff",
+    "static/media/material-icons-sharp.woff": "/static/media/material-icons-sharp.3a4004a46a653d4b2166.woff",
+    "static/media/material-icons-outlined.woff2": "/static/media/material-icons-outlined.6f420cf17cc0d7676fad.woff2",
+    "static/media/material-icons-sharp.woff2": "/static/media/material-icons-sharp.219aa9140e099e6c72ed.woff2",
+    "static/media/material-icons.woff2": "/static/media/material-icons.0c35d18bf06992036b69.woff2",
+    "static/media/Movie-Booking-001.png": "/static/media/Movie-Booking-001.9f36d715e651746d0a99.png",
+    "static/media/email.png": "/static/media/email.22ee2740a4e101d82a08.png",
+    "static/media/call.png": "/static/media/call.50d988c6772ce12b5a69.png",
+    "static/media/gender.png": "/static/media/gender.81ec2edff46e9cdd1a25.png",
+    "static/media/person.png": "/static/media/person.33e7df0963941edbeb70.png",
+    "index.html": "/index.html",
+    "main.7ad39478.css.map": "/static/css/main.7ad39478.css.map",
+    "main.ff0f526f.js.map": "/static/js/main.ff0f526f.js.map",
+    "453.1b6d1e41.chunk.js.map": "/static/js/453.1b6d1e41.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.7ad39478.css",
+    "static/js/main.ff0f526f.js"
+  ]
+}

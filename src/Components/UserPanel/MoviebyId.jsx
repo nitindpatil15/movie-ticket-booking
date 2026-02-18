@@ -119,8 +119,8 @@ const MoviebyId = () => {
             <p>
               Language: {language} | Genre: {genre}
             </p>
-            <p id="rating">⭐ 4.5/5</p>{" "}
-            {/* Replace with actual rating if available */}
+            <p id="rating">⭐ {currentMovie.rating || 4.5}/5</p>
+            <p>Reviews: {currentMovie.reviews?.length || 0} reviews</p>
             <button
               className="btn btn-danger btn-book-ticket"
               onClick={() => handlebooking(_id)}

@@ -120,6 +120,46 @@ const PaymentForm = ({
             onChange={(e) => setPhone(e.target.value)}
             required
           />
+          <div className="payment-options">
+            <h4>Choose Payment Method</h4>
+            <div className="form-check">
+              <input
+                className="form-check-input"
+                type="radio"
+                name="paymentMethod"
+                id="card"
+                value="card"
+                defaultChecked
+              />
+              <label className="form-check-label" htmlFor="card">
+                Credit/Debit Card
+              </label>
+            </div>
+            <div className="form-check">
+              <input
+                className="form-check-input"
+                type="radio"
+                name="paymentMethod"
+                id="upi"
+                value="upi"
+              />
+              <label className="form-check-label" htmlFor="upi">
+                UPI
+              </label>
+            </div>
+            <div className="form-check">
+              <input
+                className="form-check-input"
+                type="radio"
+                name="paymentMethod"
+                id="wallet"
+                value="wallet"
+              />
+              <label className="form-check-label" htmlFor="wallet">
+                Digital Wallet
+              </label>
+            </div>
+          </div>
           <input
             type="text"
             placeholder="Card Number"

@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchAllMovies } from "../../Redux/Movie/movieSlice";
 import { Link, useLocation, useNavigate } from "react-router-dom";
@@ -11,6 +11,9 @@ const HomeUser = () => {
   const navigate = useNavigate();
   const { movies, status } = useSelector((state) => state.movies);
   const { ads, adstatus } = useSelector((state) => state.ads);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedGenre, setSelectedGenre] = useState("");
+  const [selectedLanguage, setSelectedLanguage] = useState("");
 
   useEffect(() => {
     dispatch(fetchAllMovies());
@@ -20,6 +23,14 @@ const HomeUser = () => {
   const handleMovieClick = (movieId) => {
     navigate(`/movie/${movieId}`);
   };
+
+  // Filter movies based on search term, genre, and language
+  const filteredMovies = movies.filter((movie) => {
+    const matchesSearch = movie.title.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesGenre = selectedGenre === "" || movie.genre.includes(selectedGenre);
+    const matchesLanguage = selectedLanguage === "" || movie.language === selectedLanguage;
+    return matchesSearch && matchesGenre && matchesLanguage;
+  });
 
   if (status === "loading") {
     return <div>Loading...</div>; // You can use a spinner component here
@@ -162,6 +173,62 @@ const HomeUser = () => {
 
       {/* Content Section */}
       <div className="container-fluid">
+        {/* Search and Filter Section */}
+        <div className="row" id="h-row" style={{margin: "20px 0", padding: "20px", backgroundColor: "#f5f5f5", borderRadius: "8px"}}>
+          <div className="col-12">
+            <div style={{display: "flex", gap: "10px", flexWrap: "wrap", justifyContent: "center"}}>
+              <input
+                type="text"
+                placeholder="Search movies..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                style={{
+                  padding: "10px 15px",
+                  borderRadius: "4px",
+                  border: "1px solid #ddd",
+                  flex: "1",
+                  minWidth: "200px",
+                  maxWidth: "300px",
+                }}
+              />
+              <select
+                value={selectedGenre}
+                onChange={(e) => setSelectedGenre(e.target.value)}
+                style={{
+                  padding: "10px 15px",
+                  borderRadius: "4px",
+                  border: "1px solid #ddd",
+                  minWidth: "150px",
+                }}
+              >
+                <option value="">All Genres</option>
+                <option value="Action">Action</option>
+                <option value="Comedy">Comedy</option>
+                <option value="Drama">Drama</option>
+                <option value="Horror">Horror</option>
+                <option value="Romance">Romance</option>
+                <option value="Sci-Fi">Sci-Fi</option>
+              </select>
+              <select
+                value={selectedLanguage}
+                onChange={(e) => setSelectedLanguage(e.target.value)}
+                style={{
+                  padding: "10px 15px",
+                  borderRadius: "4px",
+                  border: "1px solid #ddd",
+                  minWidth: "150px",
+                }}
+              >
+                <option value="">All Languages</option>
+                <option value="English">English</option>
+                <option value="Hindi">Hindi</option>
+                <option value="Tamil">Tamil</option>
+                <option value="Telugu">Telugu</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
         {/* Newly Arrived Movies Section */}
         <div className="row" id="h-row" >
           <div className="col-12">
@@ -170,8 +237,8 @@ const HomeUser = () => {
                 <h5 style={{textAlign:"center"}}>Newly Arrived Movies</h5>
               </div>
               <div className="row" id="h-row">
-                {status === "succeeded" &&
-                  movies.map((movie) => (
+                {status === "succeeded" && filteredMovies.length > 0 ?
+                  filteredMovies.map((movie) => (
                     <div
                       key={movie._id}
                       className="col-md-4 col-sm-6 col-xs-12 mb-3"
@@ -190,7 +257,12 @@ const HomeUser = () => {
                         </p>
                       </div>
                     </div>
-                  ))}
+                  ))
+                : (
+                  <div style={{ textAlign: "center", width: "100%", padding: "40px" }}>
+                    <p style={{ color: "#666", fontSize: "18px" }}>No movies found matching your criteria</p>
+                  </div>
+                )}
               </div>
             </div>
           </div>
