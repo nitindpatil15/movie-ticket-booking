@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { LoadingSpinner, Alert } from '../Common';
 import './AdvancedSearch.css';
 
 const AdvancedSearch = ({ onSearch }) => {
@@ -13,6 +14,8 @@ const AdvancedSearch = ({ onSearch }) => {
     startDate: '',
     endDate: '',
   });
+  const [error, setError] = useState(null);
+  const [searching, setSearching] = useState(false);
 
   const genres = [
     'Action',
@@ -42,15 +45,23 @@ const AdvancedSearch = ({ onSearch }) => {
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
-    setSearchParams(prev => ({
+    setSearchParams((prev) => ({
       ...prev,
       [name]: value,
     }));
   };
 
-  const handleSearch = (e) => {
+  const handleSearch = async (e) => {
     e.preventDefault();
-    onSearch(searchParams);
+    setError(null);
+    setSearching(true);
+    try {
+      await onSearch(searchParams);
+    } catch (err) {
+      setError(err.message || 'Search failed');
+    } finally {
+      setSearching(false);
+    }
   };
 
   const handleReset = () => {
@@ -65,9 +76,14 @@ const AdvancedSearch = ({ onSearch }) => {
       startDate: '',
       endDate: '',
     });
+    setError(null);
   };
 
-  const isFiltered = Object.values(searchParams).some(val => val !== '');
+  const isFiltered = Object.values(searchParams).some((val) => val !== '');
+
+  const removeFilter = (key) => {
+    setSearchParams((prev) => ({ ...prev, [key]: '' }));
+  };
 
   return (
     <div className="advanced-search-container">
@@ -77,6 +93,15 @@ const AdvancedSearch = ({ onSearch }) => {
       </div>
 
       <form onSubmit={handleSearch} className="search-form">
+        {error && (
+          <Alert
+            type="error"
+            title="Search Error"
+            message={error}
+            dismissible={true}
+            onClose={() => setError(null)}
+          />
+        )
         {/* Main Search Bar */}
         <div className="search-bar-section">
           <input
@@ -87,8 +112,8 @@ const AdvancedSearch = ({ onSearch }) => {
             onChange={handleInputChange}
             className="main-search-input"
           />
-          <button type="submit" className="search-submit-btn">
-            Search
+          <button type="submit" className="search-submit-btn" disabled={searching}>
+            {searching ? <LoadingSpinner size="sm" /> : 'Search'}
           </button>
         </div>
 
@@ -239,28 +264,51 @@ const AdvancedSearch = ({ onSearch }) => {
           <div className="active-filters">
             <span className="filters-label">Active Filters:</span>
             {searchParams.search && (
-              <span className="filter-tag">Search: {searchParams.search}</span>
+              <span className="filter-tag">
+                Search: {searchParams.search}
+                <button
+                  className="tag-remove"
+                  onClick={() => removeFilter('search')}
+                  aria-label="remove"
+                >
+                  ×
+                </button>
+              </span>
             )}
             {searchParams.genre && (
-              <span className="filter-tag">Genre: {searchParams.genre}</span>
+              <span className="filter-tag">
+                Genre: {searchParams.genre}
+                <button className="tag-remove" onClick={() => removeFilter('genre')} aria-label="remove">×</button>
+              </span>
             )}
             {searchParams.language && (
-              <span className="filter-tag">Language: {searchParams.language}</span>
+              <span className="filter-tag">
+                Language: {searchParams.language}
+                <button className="tag-remove" onClick={() => removeFilter('language')} aria-label="remove">×</button>
+              </span>
             )}
             {searchParams.city && (
-              <span className="filter-tag">City: {searchParams.city}</span>
+              <span className="filter-tag">
+                City: {searchParams.city}
+                <button className="tag-remove" onClick={() => removeFilter('city')} aria-label="remove">×</button>
+              </span>
             )}
             {searchParams.status && (
-              <span className="filter-tag">Status: {searchParams.status}</span>
+              <span className="filter-tag">
+                Status: {searchParams.status}
+                <button className="tag-remove" onClick={() => removeFilter('status')} aria-label="remove">×</button>
+              </span>
             )}
             {(searchParams.minRating || searchParams.maxRating) && (
               <span className="filter-tag">
                 Rating: {searchParams.minRating || '0'} - {searchParams.maxRating || '10'}
+                <button className="tag-remove" onClick={() => { removeFilter('minRating'); removeFilter('maxRating'); }} aria-label="remove">×</button>
               </span>
             )}
             {(searchParams.startDate || searchParams.endDate) && (
               <span className="filter-tag">
                 Date: {searchParams.startDate || 'Start'} to {searchParams.endDate || 'End'}
+                <button className="tag-remove" onClick={() => { removeFilter('startDate'); removeFilter('endDate'); }} aria-label="remove">×</button>
               </span>
             )}
           </div>

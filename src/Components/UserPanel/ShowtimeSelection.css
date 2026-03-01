@@ -1,24 +1,296 @@
-.filter-section {
-    margin-bottom: 20px;
-padding: 10px;
-border-top: 1px solid gray;
-border-bottom: 1px solid gray;
+/* ShowtimeSelection Component Styles */
+@import url("../../styles/DesignSystem.css");
+
+.showtime-selection-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-xl);
+  animation: fadeIn var(--transition-standard);
 }
 
-.filter-heading {
-    font-weight: bold;
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-
-.theater {
-    border: 2px solid #ddd;
-    padding: 15px;
-    margin-bottom: 15px;
-    border-radius: 5px;
+/* Header */
+.showtime-header {
+  text-align: center;
+  margin-bottom: var(--space-2xl);
+  padding-bottom: var(--space-xl);
+  border-bottom: 2px solid var(--color-border);
 }
 
-.theater h5 {
-    margin-bottom: 10px;
+.showtime-title {
+  margin: 0 0 var(--space-md) 0;
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.showtime-subtitle {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Date Selector Section */
+.date-selector-section {
+  margin-bottom: var(--space-2xl);
+}
+
+.section-label {
+  margin: 0 0 var(--space-lg) 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.date-buttons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.date-button {
+  padding: var(--space-lg) var(--space-md);
+  background: var(--color-bg-secondary);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--transition-standard);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  position: relative;
+  min-height: 100px;
+}
+
+.date-button:hover {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.date-button.active {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  color: white;
+  border-color: transparent;
+  box-shadow: var(--shadow-lg);
+  transform: scale(1.05);
+}
+
+.date-button.active .date-day,
+.date-button.active .date-number,
+.date-button.active .date-month {
+  color: white;
+}
+
+.date-day {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  letter-spacing: 1px;
+}
+
+.date-number {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+.date-month {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+}
+
+.badge-today {
+  position: absolute;
+  top: var(--space-xs);
+  right: var(--space-xs);
+  background: #10b981;
+  color: white;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-2xs);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+}
+
+.date-button.active .badge-today {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Showtimes Section */
+.showtimes-section {
+  margin-bottom: var(--space-2xl);
+  padding: var(--space-xl);
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+}
+
+.showtimes-section .section-label {
+  margin-bottom: var(--space-lg);
+}
+
+.showtime-selection-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+  background: var(--color-bg-primary);
+  border-radius: var(--radius-lg);
+}
+
+/* Info Section */
+.showtime-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-lg);
+  padding: var(--space-xl);
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(99, 102, 241, 0.05));
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  font-size: var(--font-size-md);
+  color: var(--color-text-primary);
+}
+
+.info-icon {
+  font-size: var(--font-size-2xl);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .showtime-selection-container {
+    padding: var(--space-lg);
+  }
+
+  .showtime-title {
+    font-size: var(--font-size-2xl);
+  }
+
+  .showtime-subtitle {
+    font-size: var(--font-size-base);
+  }
+
+  .date-buttons-grid {
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: var(--space-sm);
+  }
+
+  .date-button {
+    padding: var(--space-md) var(--space-sm);
+    min-height: 90px;
+  }
+
+  .date-number {
+    font-size: var(--font-size-xl);
+  }
+
+  .showtimes-section {
+    padding: var(--space-lg);
+  }
+
+  .showtime-info {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+  }
+}
+
+@media (max-width: 480px) {
+  .showtime-selection-container {
+    padding: var(--space-md);
+  }
+
+  .showtime-header {
+    margin-bottom: var(--space-lg);
+    padding-bottom: var(--space-lg);
+  }
+
+  .showtime-title {
+    font-size: var(--font-size-xl);
+    background: none;
+    -webkit-text-fill-color: unset;
+    color: var(--color-primary);
+  }
+
+  .showtime-subtitle {
+    font-size: var(--font-size-sm);
+  }
+
+  .date-selector-section {
+    margin-bottom: var(--space-lg);
+  }
+
+  .date-buttons-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-sm);
+  }
+
+  .date-button {
+    padding: var(--space-sm);
+    min-height: 80px;
+    font-size: var(--font-size-xs);
+  }
+
+  .date-day {
+    font-size: var(--font-size-2xs);
+  }
+
+  .date-number {
+    font-size: var(--font-size-lg);
+  }
+
+  .date-month {
+    font-size: var(--font-size-2xs);
+  }
+
+  .showtimes-section {
+    padding: var(--space-md);
+    margin-bottom: var(--space-lg);
+  }
+
+  .showtime-info {
+    gap: var(--space-sm);
+    padding: var(--space-md);
+  }
+
+  .info-item {
+    gap: var(--space-sm);
+    font-size: var(--font-size-sm);
+  }
+
+  .info-icon {
+    font-size: var(--font-size-lg);
+  }
+}
+
 }
 
 .showtime-btn {

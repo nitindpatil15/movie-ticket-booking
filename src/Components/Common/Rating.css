@@ -1,0 +1,107 @@
+/* Rating Styles - Modern/Minimal Light Theme */
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.rating-stars {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.rating-star {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  color: var(--color-gray-400);
+  font-weight: var(--font-bold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rating-star:hover {
+  transform: scale(1.2);
+}
+
+.rating-star:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.rating-star.filled {
+  color: var(--color-warning);
+}
+
+.rating-star:disabled {
+  cursor: default;
+}
+
+.rating-label {
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  white-space: nowrap;
+}
+
+/* Size Variants */
+.rating-sm .rating-star {
+  font-size: var(--text-lg);
+}
+
+.rating-md .rating-star {
+  font-size: var(--text-2xl);
+}
+
+.rating-lg .rating-star {
+  font-size: var(--text-4xl);
+}
+
+.rating-sm .rating-label {
+  font-size: var(--text-xs);
+}
+
+.rating-lg .rating-label {
+  font-size: var(--text-base);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .rating {
+    gap: var(--space-2);
+  }
+
+  .rating-sm .rating-star {
+    font-size: var(--text-base);
+  }
+
+  .rating-md .rating-star {
+    font-size: var(--text-xl);
+  }
+
+  .rating-lg .rating-star {
+    font-size: var(--text-2xl);
+  }
+}
+
+@media (max-width: 480px) {
+  .rating {
+    gap: var(--space-2);
+  }
+
+  .rating-sm .rating-star {
+    font-size: var(--text-sm);
+  }
+
+  .rating-md .rating-star {
+    font-size: var(--text-lg);
+  }
+
+  .rating-lg .rating-star {
+    font-size: var(--text-xl);
+  }
+}

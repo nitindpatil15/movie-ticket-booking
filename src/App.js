@@ -20,6 +20,7 @@ import AllAds from "./Components/SuperAdmin/AllAds";
 import { CarousalAds } from "./Components/AdminPanel/CarousalAds";
 import ManageShowtimes from "./Components/SuperAdmin/ManageShowtimes";
 import Profile from "./Components/UserPanel/updateUser";
+import UserProfile from "./Components/UserPanel/UserProfile";
 
 function App() {
   return (

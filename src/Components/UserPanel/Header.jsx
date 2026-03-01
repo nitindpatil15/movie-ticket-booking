@@ -64,7 +64,7 @@ const Header = () => {
       {/* Navbar */}
       <nav className="navbar navbar-expand-md navbar-custom-2">
         <Link className="navbar-brand" to="/">
-          <img src={logoP} alt="logo" id="logo" />
+          <img src={logoP} alt="logo" id="logo" width={60} height={60}/>
         </Link>
         <button
           className="navbar-toggler"

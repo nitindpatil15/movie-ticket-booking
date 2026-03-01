@@ -1,19 +1,21 @@
-import React, { useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { fetchCurrentUser, updateUser } from "../../Redux/User/userSlice";
+import React, { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { fetchCurrentUser, updateUser } from '../../Redux/User/userSlice';
+import { LoadingSpinner, Alert } from '../Common';
+import './UserProfile.css';
 
-const Profile = () => {
+const UserProfile = () => {
   const dispatch = useDispatch();
-  const { currentUser, updatestatus } = useSelector(
-    (state) => state.user
-  );
+  const { currentUser, updatestatus } = useSelector((state) => state.user);
 
   const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
+    name: '',
+    email: '',
+    phone: '',
     avatar: null,
   });
+
+  const [message, setMessage] = useState(null);
 
   useEffect(() => {
     dispatch(fetchCurrentUser());
@@ -22,15 +24,14 @@ const Profile = () => {
   useEffect(() => {
     if (currentUser) {
       setFormData({
-        name: currentUser.name || "",
-        email: currentUser.email || "",
-        phone: currentUser.phone || "",
+        name: currentUser.name || '',
+        email: currentUser.email || '',
+        phone: currentUser.phone || '',
         avatar: null, // Reset avatar to null to allow new uploads
       });
     }
   }, [currentUser]);
 
-  // Handler for text inputs
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData((prevState) => ({
@@ -39,7 +40,6 @@ const Profile = () => {
     }));
   };
 
-  // Handler for file input
   const handleFileChange = (e) => {
     const file = e.target.files[0];
     setFormData((prevState) => ({
@@ -52,117 +52,111 @@ const Profile = () => {
     e.preventDefault();
 
     const userData = new FormData();
-    userData.append("name", formData.name);
-    userData.append("email", formData.email);
-    userData.append("phone", formData.phone);
+    userData.append('name', formData.name);
+    userData.append('email', formData.email);
+    userData.append('phone', formData.phone);
     if (formData.avatar) {
-      userData.append("avatar", formData.avatar);
+      userData.append('avatar', formData.avatar);
     }
 
     dispatch(updateUser({ userId: currentUser._id, userData }));
   };
 
-  if (updatestatus === "loading") {
-    return (
-      <div className="container mt-5">
-        <div className="alert alert-info">Loading user data...</div>
-      </div>
-    );
-  }
-
-  if (updatestatus === "failed") {
-    return (
-      <div className="container mt-5">
-        <div className="alert alert-danger">
-          Failed to load user data. Please try again.
-        </div>
-      </div>
-    );
-  }
+  useEffect(() => {
+    if (updatestatus === 'succeeded') {
+      setMessage({ type: 'success', text: 'Profile updated successfully!' });
+    } else if (updatestatus === 'failed') {
+      setMessage({ type: 'error', text: 'Something went wrong. Please try again.' });
+    }
+  }, [updatestatus]);
 
   return (
-    <div className="container mt-5">
-      <div className="card p-4 shadow-sm">
-        <h3 className="card-title mb-4">Profile</h3>
-        <form onSubmit={handleSubmit} encType="multipart/form-data">
-          <div className="mb-3">
-            <label htmlFor="name" className="form-label">
-              Name
-            </label>
-            <input
-              type="text"
-              className="form-control"
-              id="name"
-              name="name"
-              value={formData.name}
-              onChange={handleInputChange}
-              placeholder="Enter your name"
-              required
+    <div className="user-profile">
+      {(updatestatus === 'loading' && !currentUser) || updatestatus === 'loading' ? (
+        <div className="profile-loading">
+          <LoadingSpinner size="lg" />
+        </div>
+      ) : (
+        <>
+          <div className="profile-header">
+            {currentUser?.avatarUrl ? (
+              <img
+                src={currentUser.avatarUrl}
+                alt="avatar"
+                className="profile-avatar"
+              />
+            ) : (
+              <div className="profile-avatar placeholder">👤</div>
+            )}
+            <h2 className="profile-name">{currentUser?.name || 'Your Name'}</h2>
+            <p className="profile-email">{currentUser?.email}</p>
+          </div>
+
+          {message && (
+            <Alert
+              type={message.type}
+              title={message.type === 'success' ? 'Success' : 'Error'}
+              message={message.text}
+              dismissible={true}
+              onClose={() => setMessage(null)}
             />
-          </div>
-          <div className="mb-3">
-            <label htmlFor="email" className="form-label">
-              Email
-            </label>
-            <input
-              type="email"
-              className="form-control"
-              id="email"
-              name="email"
-              value={formData.email}
-              onChange={handleInputChange}
-              placeholder="Enter your email"
-              required
-            />
-          </div>
-          <div className="mb-3">
-            <label htmlFor="phone" className="form-label">
-              Phone
-            </label>
-            <input
-              type="tel"
-              className="form-control"
-              id="phone"
-              name="phone"
-              value={formData.phone}
-              onChange={handleInputChange}
-              placeholder="Enter your phone number"
-              required
-            />
-          </div>
-          <div className="mb-3">
-            <label htmlFor="avatar" className="form-label">
-              Profile Picture
-            </label>
-            <input
-              type="file"
-              className="form-control"
-              id="avatar"
-              name="avatar"
-              accept="image/*"
-              onChange={handleFileChange}
-            />
-          </div>
-          <button type="submit" className="btn btn-primary">
-            Update Profile
-          </button>
-        </form>
-        {updatestatus === "loading" && (
-          <div className="mt-3 alert alert-info">Updating...</div>
-        )}
-        {updatestatus === "failed" && (
-          <div className="mt-3 alert alert-danger">
-            Something went wrong. Please try again.
-          </div>
-        )}
-        {updatestatus === "succeeded" && (
-          <div className="mt-3 alert alert-success">
-            Profile updated successfully!
-          </div>
-        )}
-      </div>
+          )}
+
+          <form className="profile-form" onSubmit={handleSubmit} encType="multipart/form-data">
+            <div className="form-group">
+              <label htmlFor="name">Name</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                value={formData.name}
+                onChange={handleInputChange}
+                placeholder="Enter your name"
+                required
+              />
+            </div>
+            <div className="form-group">
+              <label htmlFor="email">Email</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                value={formData.email}
+                onChange={handleInputChange}
+                placeholder="Enter your email"
+                required
+              />
+            </div>
+            <div className="form-group">
+              <label htmlFor="phone">Phone</label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                value={formData.phone}
+                onChange={handleInputChange}
+                placeholder="Enter your phone number"
+                required
+              />
+            </div>
+            <div className="form-group">
+              <label htmlFor="avatar">Profile Picture</label>
+              <input
+                type="file"
+                id="avatar"
+                name="avatar"
+                accept="image/*"
+                onChange={handleFileChange}
+              />
+            </div>
+            <button type="submit" className="btn-primary update-btn" disabled={updatestatus === 'loading'}>
+              {updatestatus === 'loading' ? <LoadingSpinner size="sm" /> : 'Update Profile'}
+            </button>
+          </form>
+        </>
+      )}
     </div>
   );
 };
 
-export default Profile;
+export default UserProfile;

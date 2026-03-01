@@ -1,244 +1,217 @@
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate, useParams } from "react-router-dom"; // To get the movie ID from URL
+import { useNavigate, useParams } from "react-router-dom";
 import { fetchAllMovies, fetchMovieById } from "../../Redux/Movie/movieSlice";
+import { MovieGrid, LoadingSpinner, Modal, Rating, Alert } from "../Common";
 import "./MoviebyId.css";
 
 const MoviebyId = () => {
   const navigate = useNavigate();
-  const { movieId } = useParams(); // Assuming you're using React Router to get movie ID from URL
+  const { movieId } = useParams();
   const dispatch = useDispatch();
-
-  // State for controlling trailer modal visibility
   const [showTrailer, setShowTrailer] = useState(false);
+  const [alertState, setAlertState] = useState(null);
 
-  // Fetch movie data from Redux store
   const { currentMovie, status, error } = useSelector((state) => state.movies);
   const { movies } = useSelector((state) => state.movies);
 
   useEffect(() => {
     if (movieId) {
-      dispatch(fetchMovieById(movieId)); // Fetch movie by ID on component mount
+      dispatch(fetchMovieById(movieId));
       dispatch(fetchAllMovies());
     }
   }, [dispatch, movieId]);
 
-  const handlebooking = (movieId) => {
+  const handleBooking = (movieId) => {
     navigate(`/movie/book/${movieId}`);
   };
 
+  const handleSimilarMovieClick = (movieId) => {
+    navigate(`/movie/${movieId}`);
+    window.scrollTo(0, 0);
+  };
+
   if (status === "loading") {
-    return <div>Loading...</div>;
+    return <LoadingSpinner fullPage={true} size="lg" />;
   }
 
   if (error) {
-    return <div>Error: {error}</div>;
+    return (
+      <div className="movie-by-id">
+        <Alert
+          type="error"
+          title="Error Loading Movie"
+          message={error}
+          dismissible={false}
+        />
+      </div>
+    );
   }
 
   if (!currentMovie) {
-    return <div>No movie found.</div>;
+    return (
+      <div className="movie-by-id">
+        <Alert
+          type="warning"
+          title="Movie Not Found"
+          message="The movie you're looking for doesn't exist."
+          dismissible={false}
+        />
+      </div>
+    );
   }
 
-  // Destructure movie data
   const {
     _id,
     title,
     image,
     language,
     genre,
-    // eslint-disable-next-line
     director,
-    cast,
-    crew,
+    cast = [],
+    crew = [],
     trailer,
     description,
     duration,
     startDate,
+    rating = 4.5,
+    reviews = [],
   } = currentMovie;
 
-  const handleLikeMovie = (movieId) => {
-    navigate(`/movie/${movieId}`);
-  };
+  const similarMovies = movies.filter((m) => m._id !== _id && m.genre === genre).slice(0, 8);
 
   return (
-    <div className="container">
-      {/* Movie Header Section */}
-      <div
-        className="jumbotron d-flex align-items-center"
-        style={{
-          backgroundImage: `url(${image})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          color: "white",
-          position: "relative",
-          height: "70vh",
-        }}
-      >
-        {/* Overlay for Blur Effect */}
-        <div
-          style={{
-            position: "absolute",
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            backgroundColor: "rgba(0, 0, 0, 0.6)", // Slight overlay for better text visibility
-            backdropFilter: "blur(2px)", // Blur effect
-          }}
-        ></div>
+    <div className="movie-by-id">
+      {alertState && (
+        <Alert
+          type={alertState.type}
+          title={alertState.title}
+          message={alertState.message}
+          onClose={() => setAlertState(null)}
+        />
+      )}
 
-        {/* Movie Content */}
-        <div className="row jumbotron-content w-100 position-relative">
-          <div className="col-md-4">
-            <img
-              src={image}
-              alt="Movie Poster"
-              id="movie-poster"
-              className="movie-poster img-fluid"
-              style={{
-                objectFit: "cover",
-                height: "22rem",
-                borderRadius: "10px",
-              }}
+      {/* Hero Section */}
+      <section className="movie-hero" style={{ backgroundImage: `url(${image})` }}>
+        <div className="movie-hero-overlay"></div>
+        <div className="movie-hero-content">
+          <div className="movie-poster-box">
+            <img src={image} alt={title} className="movie-poster" />
+            {trailer && (
+              <button
+                className="btn-trailer"
+                onClick={() => setShowTrailer(true)}
+                aria-label="View trailer"
+              >
+                ▶ View Trailer
+              </button>
+            )}
+          </div>
+          <div className="movie-info-box">
+            <h1 className="movie-title">{title}</h1>
+            <div className="movie-meta">
+              <span className="meta-item">📅 {new Date(startDate).toLocaleDateString()}</span>
+              <span className="meta-item">⏱️ {Math.floor(duration / 60)}h {duration % 60}m</span>
+              <span className="meta-item">🌐 {language}</span>
+              <span className="meta-item">🎬 {genre}</span>
+            </div>
+            <div className="movie-rating">
+              <Rating value={rating} total={5} readOnly={true} size="lg" />
+              <span className="review-count">({reviews.length} reviews)</span>
+            </div>
+            <p className="movie-description-short">{description.substring(0, 150)}...</p>
+            <button
+              className="btn-book"
+              onClick={() => handleBooking(_id)}
+            >
+              Book Tickets
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Main Content Container */}
+      <div className="movie-container">
+        {/* About Section */}
+        <section className="section-about">
+          <h2 className="section-title">About the Movie</h2>
+          <p className="section-description">{description}</p>
+          {director && (
+            <p className="director-info">
+              <strong>Director:</strong> {director}
+            </p>
+          )}
+        </section>
+
+        {/* Cast Section */}
+        {cast.length > 0 && (
+          <section className="section-cast">
+            <h2 className="section-title">Cast</h2>
+            <div className="cast-grid">
+              {cast.map((member) => (
+                <div key={member._id} className="cast-card">
+                  <div className="cast-image">
+                    <img src={member.image} alt={member.name} />
+                  </div>
+                  <h4 className="cast-name">{member.name}</h4>
+                  <p className="cast-role">{member.role}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Crew Section */}
+        {crew.length > 0 && (
+          <section className="section-crew">
+            <h2 className="section-title">Crew</h2>
+            <div className="crew-grid">
+              {crew.map((member) => (
+                <div key={member._id} className="crew-card">
+                  <div className="crew-image">
+                    <img src={member.image} alt={member.name} />
+                  </div>
+                  <h4 className="crew-name">{member.name}</h4>
+                  <p className="crew-role">{member.role}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Similar Movies Section */}
+        {similarMovies.length > 0 && (
+          <section className="section-similar">
+            <h2 className="section-title">Similar Movies</h2>
+            <MovieGrid
+              movies={similarMovies.map((movie) => ({
+                ...movie,
+                onClick: () => handleSimilarMovieClick(movie._id),
+              }))}
+              onMovieClick={handleSimilarMovieClick}
             />
-            <button
-              className="btn-2 btn-primary btn-view-trailer mt-3"
-              style={{position:"relative",bottom:"3.8rem",left:"8rem",backgroundColor:"#fe39ff",width:"10rem"}}
-              onClick={() => setShowTrailer(true)}
-            >
-              {" "}
-              View Trailer
-            </button>
-          </div>
-          <div className="col-md-5" style={{marginLeft:"3rem"}}>
-            <h1>{title}</h1>
-            <p>
-              Date: {new Date(startDate).toLocaleDateString()} | Duration:{" "}
-              {Math.floor(duration / 60)}h {duration % 60}m
-            </p>
-            <p>
-              Language: {language} | Genre: {genre}
-            </p>
-            <p id="rating">⭐ {currentMovie.rating || 4.5}/5</p>
-            <p>Reviews: {currentMovie.reviews?.length || 0} reviews</p>
-            <button
-              className="btn btn-danger btn-book-ticket"
-              onClick={() => handlebooking(_id)}
-            >
-              Book Ticket
-            </button>
-          </div>
-        </div>
+          </section>
+        )}
       </div>
 
-      {/* Movie Description Section */}
-      <div
-        style={{
-          textAlign: "left",
-          marginTop: " 10px",
-          borderBottom: " 1px solid #cdcdcd",
-          borderTop: "1px solid #cdcdcd",
-          paddingTop: "10px",
-        }}
-      >
-        <h2>About Movie</h2>
-        <p>{description}</p>
-      </div>
-
-      {/* Movie Cast Section */}
-      <div className="movie-cast">
-        <h2>Cast</h2>
-        <div className="row">
-          {cast.map((member) => (
-            <div className="col-md-3" key={member._id}>
-              <img
-                src={member.image}
-                alt={member.name}
-                className="img-fluid rounded-circle"
-              />
-              <h5>{member.name}</h5>
-              <p>{member.role}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Movie Crew Section */}
-      <div className="movie-crew">
-        <h2>Crew</h2>
-        <div className="row">
-          {crew.map((member) => (
-            <div className="col-md-3" key={member._id}>
-              <img
-                src={member.image}
-                alt={member.name}
-                className="img-fluid rounded-circle"
-              />
-              <h5>{member.name}</h5>
-              <p>{member.role}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Similar Movies Section (You Might Like) */}
-      <div className="you-might-like">
-        <h2>You Might Like</h2>
-        <div className="row" id="m-d-row">
-          {movies.map((item, index) => (
-            <div className="col-md-3" key={index} onClick={()=>handleLikeMovie(item._id)} style={{cursor:"pointer"}}>
-              <div className="card">
-                <img
-                  src={item.image}
-                  className="card-img-top"
-                  alt={`Movie ${index + 1}`}
-                />
-                <div className="card-body">
-                  <h5 className="card-title">{item.title}</h5>
-                  <p className="card-text">{item.language}</p>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Modal for Trailer */}
+      {/* Trailer Modal */}
       {trailer && (
-        <div
-          className={`modal fade ${showTrailer ? "show" : ""}`}
-          style={{ display: showTrailer ? "block" : "none" }}
-          tabIndex="-1"
-          role="dialog"
+        <Modal
+          isOpen={showTrailer}
+          onClose={() => setShowTrailer(false)}
+          title="Movie Trailer"
+          size="lg"
         >
-          <div className="modal-dialog modal-lg" role="document">
-            <div className="modal-dialog modal-lg" role="document">
-              <div className="modal-content" id="modal-content">
-                <div className="modal-header" id="modal-header">
-                  <h5 className="modal-title">Trailer</h5>
-                  <button
-                    type="button"
-                    className="close"
-                    onClick={() => setShowTrailer(false)}
-                  >
-                    <span aria-hidden="true">&times;</span>
-                  </button>
-                </div>
-                <div className="modal-body">
-                  <iframe
-                    width="100%"
-                    height="400"
-                    src={trailer}
-                    frameBorder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                    title="Movie Trailer"
-                  ></iframe>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+          <iframe
+            width="100%"
+            height="500"
+            src={trailer}
+            frameBorder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+            title="Movie Trailer"
+          />
+        </Modal>
       )}
     </div>
   );

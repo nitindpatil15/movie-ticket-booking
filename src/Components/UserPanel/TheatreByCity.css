@@ -1,192 +1,468 @@
-.theatre-by-city-container {
+/* TheatreByCity Component Styles */
+@import url("../../styles/DesignSystem.css");
+
+.theatre-by-city {
+  background: var(--color-bg-primary);
+  min-height: 100vh;
+  padding-bottom: var(--space-xl);
+}
+
+/* Header Section */
+.theatre-header {
+  text-align: center;
+  padding: var(--space-4xl) var(--space-md);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  color: var(--color-text-inverse);
+}
+
+.theatre-title {
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-bold);
+  margin: 0 0 var(--space-sm) 0;
+}
+
+.theatre-subtitle {
+  font-size: var(--font-size-lg);
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+}
+
+/* Search Section */
+.theatre-search {
   max-width: 1200px;
-  margin: 40px auto;
-  padding: 20px;
+  margin: -30px auto 0 auto;
+  padding: 0 var(--space-md);
+  position: relative;
+  z-index: 10;
 }
 
-.theatre-by-city-container h2 {
-  text-align: center;
-  color: #333;
-  font-size: 28px;
-  margin-bottom: 30px;
-}
-
-.message {
-  padding: 12px 15px;
-  border-radius: 4px;
-  margin-bottom: 20px;
-  text-align: center;
-  font-weight: 500;
-}
-
-.message.success {
-  background-color: #d4edda;
-  color: #155724;
-  border: 1px solid #c3e6cb;
-}
-
-.message.error {
-  background-color: #f8d7da;
-  color: #721c24;
-  border: 1px solid #f5c6cb;
-}
-
-.message.info {
-  background-color: #d1ecf1;
-  color: #0c5460;
-  border: 1px solid #bee5eb;
-}
-
-.search-section {
-  background: white;
-  border-radius: 8px;
-  padding: 25px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  display: flex;
-  gap: 15px;
+.search-container {
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-lg);
   align-items: flex-end;
-  margin-bottom: 30px;
-  flex-wrap: wrap;
+  box-shadow: var(--shadow-lg);
 }
 
-.city-selector {
+.city-selector-group {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  flex: 1;
-  min-width: 200px;
+  gap: var(--space-sm);
 }
 
-.city-selector label {
-  font-weight: bold;
-  color: #333;
-  font-size: 14px;
+.city-label {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
 }
 
 .city-select {
-  padding: 10px 15px;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  font-size: 14px;
-  background: white;
+  padding: var(--space-md) var(--space-lg);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-md);
+  font-family: var(--font-family-base);
   cursor: pointer;
-  transition: border-color 0.3s;
+  transition: all var(--transition-fast);
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23666' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--space-md) center;
+  padding-right: 36px;
 }
 
 .city-select:focus {
   outline: none;
-  border-color: #f39c12;
-  box-shadow: 0 0 5px rgba(243, 156, 18, 0.3);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
 }
 
-.search-btn {
-  padding: 10px 30px;
-  background: linear-gradient(135deg, #f39c12, #e67e22);
-  color: white;
+.search-button {
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
   border: none;
-  border-radius: 4px;
-  font-weight: bold;
+  padding: var(--space-md) var(--space-xl);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
   cursor: pointer;
-  transition: transform 0.3s, box-shadow 0.3s;
-  height: 40px;
+  transition: all var(--transition-standard);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  box-shadow: var(--shadow-md);
   white-space: nowrap;
 }
 
-.search-btn:hover:not(:disabled) {
+.search-button:not(:disabled):hover {
+  background: var(--color-primary-dark);
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(243, 156, 18, 0.4);
+  box-shadow: var(--shadow-lg);
 }
 
-.search-btn:disabled {
+.search-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.search-button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
 
-.theatres-list {
-  background: white;
-  border-radius: 8px;
-  padding: 25px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+.spinner-inline {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: white;
+  animation: spin 0.8s linear infinite;
 }
 
-.theatres-list h3 {
-  color: #333;
-  font-size: 22px;
-  margin-bottom: 20px;
-  border-bottom: 2px solid #f39c12;
-  padding-bottom: 10px;
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
+/* Alert Wrapper */
+.alert-wrapper {
+  max-width: 1200px;
+  margin: var(--space-lg) auto;
+  padding: 0 var(--space-md);
+}
+
+/* Loading State */
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+  max-width: 1200px;
+  margin: var(--space-4xl) auto;
+}
+
+/* Theatres Section */
+.theatres-section {
+  max-width: 1200px;
+  margin: var(--space-4xl) auto 0 auto;
+  padding: 0 var(--space-md);
+}
+
+.theatres-header {
+  margin-bottom: var(--space-lg);
+}
+
+.theatres-title {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin: 0 0 var(--space-sm) 0;
+}
+
+.theatres-count {
+  font-size: var(--font-size-md);
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+/* Theatres Grid */
 .theatres-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-lg);
 }
 
 .theatre-card {
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
   overflow: hidden;
-  transition: transform 0.3s, box-shadow 0.3s;
-  background: #f9f9f9;
+  transition: all var(--transition-standard);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
 .theatre-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--color-primary);
+}
+
+.theatre-image-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--color-bg-tertiary);
 }
 
 .theatre-image {
   width: 100%;
-  height: 180px;
+  height: 100%;
   object-fit: cover;
+  transition: transform var(--transition-standard);
 }
 
-.theatre-info {
-  padding: 15px;
+.theatre-card:hover .theatre-image {
+  transform: scale(1.05);
 }
 
-.theatre-info h4 {
-  margin: 0 0 8px 0;
-  color: #333;
-  font-size: 18px;
+.theatre-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.3), transparent);
 }
 
-.theatre-city {
-  margin: 5px 0;
-  color: #f39c12;
-  font-weight: bold;
-  font-size: 14px;
+.theatre-content {
+  padding: var(--space-lg);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.theatre-name {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin: 0 0 var(--space-sm) 0;
 }
 
 .theatre-location,
-.theatre-contact,
-.theatre-seats {
-  margin: 5px 0;
-  color: #666;
-  font-size: 14px;
+.theatre-city {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin: var(--space-xs) 0;
 }
 
+.theatre-details {
+  margin: var(--space-md) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  flex: 1;
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.detail-icon {
+  font-size: var(--font-size-md);
+}
+
+.detail-text {
+  flex: 1;
+  word-break: break-word;
+}
+
+.btn-view-showtimes {
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  border: none;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition: all var(--transition-standard);
+  margin-top: auto;
+}
+
+.btn-view-showtimes:hover {
+  background: var(--color-primary-dark);
+  transform: translateX(2px);
+}
+
+.btn-view-showtimes:active {
+  transform: translateX(0);
+}
+
+/* Empty State */
+.empty-state {
+  max-width: 600px;
+  margin: var(--space-4xl) auto;
+  padding: var(--space-4xl) var(--space-md);
+  text-align: center;
+  background: var(--color-bg-secondary);
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.empty-icon {
+  font-size: 64px;
+  margin-bottom: var(--space-md);
+  display: block;
+}
+
+.empty-state h2 {
+  font-size: var(--font-size-2xl);
+  color: var(--color-text-primary);
+  margin: 0 0 var(--space-sm) 0;
+}
+
+.empty-state p {
+  font-size: var(--font-size-md);
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+/* Responsive Design */
 @media (max-width: 768px) {
-  .theatre-by-city-container {
-    margin: 20px;
-    padding: 10px;
+  .theatre-header {
+    padding: var(--space-2xl) var(--space-md);
   }
 
-  .search-section {
-    flex-direction: column;
+  .theatre-title {
+    font-size: var(--font-size-2xl);
+  }
+
+  .theatre-subtitle {
+    font-size: var(--font-size-md);
+  }
+
+  .theatre-search {
+    margin-top: -20px;
+    padding: 0 var(--space-sm);
+  }
+
+  .search-container {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
     align-items: stretch;
+    padding: var(--space-md);
   }
 
-  .city-selector {
-    min-width: unset;
-  }
-
-  .search-btn {
+  .search-button {
     width: 100%;
+    justify-content: center;
   }
 
   .theatres-grid {
     grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  .theatre-card {
+    flex-direction: row;
+  }
+
+  .theatre-image-wrapper {
+    width: 150px;
+    flex-shrink: 0;
+  }
+
+  .theatre-content {
+    padding: var(--space-md);
+  }
+
+  .theatres-title {
+    font-size: var(--font-size-xl);
+  }
+
+  .empty-state {
+    padding: var(--space-2xl) var(--space-md);
+  }
+
+  .empty-icon {
+    font-size: 48px;
+  }
+
+  .empty-state h2 {
+    font-size: var(--font-size-lg);
+  }
+}
+
+@media (max-width: 480px) {
+  .theatre-header {
+    padding: var(--space-lg) var(--space-sm);
+  }
+
+  .theatre-title {
+    font-size: var(--font-size-xl);
+  }
+
+  .theatre-subtitle {
+    font-size: var(--font-size-sm);
+  }
+
+  .theatre-search {
+    padding: 0 var(--space-xs);
+    margin-top: -15px;
+  }
+
+  .search-container {
+    padding: var(--space-sm);
+    gap: var(--space-sm);
+    border-radius: var(--radius-md);
+  }
+
+  .city-select {
+    padding: var(--space-sm) var(--space-md);
+    font-size: var(--font-size-sm);
+  }
+
+  .search-button {
+    padding: var(--space-sm) var(--space-md);
+    font-size: var(--font-size-sm);
+  }
+
+  .theatres-section {
+    padding: 0 var(--space-xs);
+  }
+
+  .theatres-grid {
+    gap: var(--space-sm);
+  }
+
+  .theatre-image-wrapper {
+    width: 120px;
+    aspect-ratio: 3 / 2;
+  }
+
+  .theatre-name {
+    font-size: var(--font-size-md);
+  }
+
+  .theatre-location,
+  .theatre-city {
+    font-size: var(--font-size-xs);
+  }
+
+  .detail-item {
+    font-size: var(--font-size-xs);
+  }
+
+  .btn-view-showtimes {
+    padding: var(--space-xs) var(--space-sm);
+    font-size: var(--font-size-xs);
+  }
+
+  .empty-state {
+    padding: var(--space-lg) var(--space-sm);
+  }
+
+  .empty-icon {
+    font-size: 36px;
+  }
+
+  .empty-state h2 {
+    font-size: var(--font-size-md);
+  }
+
+  .empty-state p {
+    font-size: var(--font-size-sm);
   }
 }
