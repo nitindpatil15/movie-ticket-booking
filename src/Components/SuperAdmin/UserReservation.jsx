@@ -54,6 +54,10 @@ export const UserReservation = () => {
           <thead>
             <tr>
               <th>Customer Name</th>
+              <th>Movie</th>
+              <th>Theatre</th>
+              <th>Showtime</th>
+              <th>Seats</th>
               <th>Order ID</th>
               <th>Ticket Price</th>
               <th>Total Price</th>
@@ -65,9 +69,15 @@ export const UserReservation = () => {
             {reservations.map((reservation) => (
               <tr key={reservation._id}>
                 <td>{reservation.name}</td>
+                <td>{reservation.movieId?.title || 'N/A'}</td>
+                <td>{reservation.theatreId?.name || 'N/A'}</td>
+                <td>{reservation.showtimeId?.showtime || 'N/A'}</td>
+                <td>
+                  {reservation.seats?.map(seat => `Row ${seat.row}, Seat ${seat.number}`).join(', ') || 'N/A'}
+                </td>
                 <td>{reservation.orderId}</td>
-                <td>{reservation.ticketPrice}</td>
-                <td>{reservation.total}</td>
+                <td>${reservation.ticketPrice}</td>
+                <td>${reservation.total}</td>
                 <td>{reservation.phone}</td>
                 <td>
                   <button
@@ -87,18 +97,21 @@ export const UserReservation = () => {
             <div className="cart-item" key={reservation._id}>
               <div className="cart-item-details">
                 <h5 className="user">{reservation.name}</h5>
+                <p>Movie: {reservation.movieId?.title || 'N/A'}</p>
+                <p>Theatre: {reservation.theatreId?.name || 'N/A'}</p>
+                <p>Showtime: {reservation.showtimeId?.showtime || 'N/A'}</p>
+                <p>Seats: {reservation.seats?.map(seat => `${seat.row}${seat.number}`).join(', ') || 'N/A'}</p>
                 <p>Order ID: {reservation.orderId}</p>
-                <p>Ticket Price: {reservation.ticketPrice}</p>
-                <p>Seats: {reservation.seats}</p>
-                <p>Total Price: {reservation.total}</p>
+                <p>Ticket Price: ${reservation.ticketPrice}</p>
+                <p>Total Price: ${reservation.total}</p>
                 <p>Contact No.: {reservation.phone}</p>
-                <p>Paymentwith: Cart</p>
-              <button
-                className="btn-2"
-                onClick={() => handleCancel(reservation._id)}
-              >
-                <i className="fa fa-home"></i> Cancel
-              </button>
+                <p>Payment with: Card</p>
+                <button
+                  className="btn-2"
+                  onClick={() => handleCancel(reservation._id)}
+                >
+                  <i className="fa fa-home"></i> Cancel
+                </button>
               </div>
             </div>
           ))}

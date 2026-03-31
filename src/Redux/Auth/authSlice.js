@@ -18,7 +18,8 @@ export const loginUser = createAsyncThunk(
       password,
     });
     console.log("Response: ", response);
-    Cookies.set("accessToken", response.data.data.token);
+    const { token } = response.data.data;
+    Cookies.set("accessToken", token);
     Cookies.set("isLoggedIn", true);
     return response.data.data;
   }

@@ -175,14 +175,14 @@ const Header = () => {
                   Manage AllUsers
                 </Link>
               </div>
-              <div
+              {/* <div
                 className="p-2 mt-2"
                 style={{ backgroundColor: "ButtonShadow" }}
               >
                 <Link to="/superadmin/ads" className="p-4 text-black">
                   Manage Ads
                 </Link>
-              </div>
+              </div> */}
               <button
                 className="btn mr-5"
                 id="btn-logout"

@@ -69,8 +69,6 @@ function App() {
           path="/movie/book/:movieId"
           element={<TheaterShowtimes />}
         />
-        <Route exact path="/superadmin/ads" element={<AllAds />} />
-        <Route exact path="/superadmin/ads/add" element={<CarousalAds />} />
         <Route exact path="/seat-selection/movieId/:movieId/theatreId/:theatreId/showtimeId/:showtimeId" element={<SeatSelection/>} />
       </Routes>
     </Router>
